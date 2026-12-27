@@ -6,7 +6,7 @@ export const devinPlugin: ProviderPlugin = {
   accentColor: "#3d8bfd",
   enabledByDefault: true,
   description:
-    "Reads your Devin desktop login (local session) like Cursor. Optional overrides for a pasted session key or team service key.",
+    "Reads your Devin desktop login (local session) like Grok Build. Optional overrides for a pasted session key or team service key.",
   auth: {
     kind: "hybrid",
     local: {

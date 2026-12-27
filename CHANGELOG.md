@@ -2,6 +2,18 @@
 
 All notable changes to HeadRoom are documented in this file.
 
+## [0.4.8] - 2026-12-27
+
+### Changed
+
+- Rename the Cursor provider to Grok Build in the overlay, flyout, settings, and docs.
+- Read the Grok Build login from the local session store in place, without copying the multi-GB chat database.
+- Show remaining included usage as a credit amount on the top bar, including when Grok Build is closed.
+
+### Fixed
+
+- Keep Grok Build usage and credits visible after the desktop app is closed by reading the saved login and calling the usage APIs directly.
+
 ## [0.4.7] - 2026-11-08
 
 ### Fixed
@@ -112,6 +124,8 @@ All notable changes to HeadRoom are documented in this file.
 - Threshold toasts at 80% / 95% used.
 - Modular provider plugin design; single-instance portable EXE.
 
+[0.4.8]: https://github.com/mmartain/HeadRoom/releases/tag/v0.4.8
+[0.4.7]: https://github.com/mmartain/HeadRoom/releases/tag/v0.4.7
 [0.4.6]: https://github.com/mmartain/HeadRoom/releases/tag/v0.4.6
 [0.4.5]: https://github.com/mmartain/HeadRoom/releases/tag/v0.4.5
 [0.4.4]: https://github.com/mmartain/HeadRoom/releases/tag/v0.4.4

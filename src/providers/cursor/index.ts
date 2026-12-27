@@ -2,15 +2,15 @@ import type { ProviderPlugin } from "../types";
 
 export const cursorPlugin: ProviderPlugin = {
   id: "cursor",
-  displayName: "Cursor",
+  displayName: "Grok Build",
   accentColor: "#e85d04",
   enabledByDefault: true,
-  description: "Reads your local Cursor session (state.vscdb) or an override token.",
+  description: "Reads your local Grok Build session or an override token.",
   auth: {
     kind: "hybrid",
     local: {
       kind: "local_session",
-      detectLabel: "Auto-detect Cursor login from local session",
+      detectLabel: "Auto-detect Grok Build login from local session",
     },
     override: {
       kind: "secret",

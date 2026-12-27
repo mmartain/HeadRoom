@@ -35,6 +35,8 @@ function meterWindows(snap: UsageSnapshot | undefined): UsageWindow[] {
 function creditsCountLabel(window: UsageWindow): string {
   const raw = window.remainingLabel ?? "";
   if (/unlimited/i.test(raw)) return "∞";
+  const money = raw.match(/\$[\d,.]+(?:\.\d+)?/);
+  if (money) return money[0];
   const m = raw.match(/-?[\d,]+(?:\.\d+)?/);
   if (!m) return shorten(raw || "—");
   const n = Math.floor(Number(m[0].replace(/,/g, "")));

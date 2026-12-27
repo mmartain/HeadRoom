@@ -28,7 +28,7 @@ pub fn unwrap_token(stored: &str) -> Result<String, String> {
     {
         let _ = stored;
         Err(
-            "Cursor encrypted its login tokens at rest; decrypting them is only implemented on Windows."
+            "Grok Build encrypted its login tokens at rest; decrypting them is only implemented on Windows."
                 .into(),
         )
     }
@@ -42,24 +42,24 @@ fn unwrap_windows_sealed(stored: &str) -> Result<String, String> {
     let encoded = &stored[SEALED_PREFIX.len()..];
     let blob = base64::engine::general_purpose::STANDARD
         .decode(encoded)
-        .map_err(|e| format!("Cursor token base64 decode failed: {e}"))?;
+        .map_err(|e| format!("Grok Build token base64 decode failed: {e}"))?;
     if blob.len() < 3 + 12 + 16 || &blob[..3] != V10_PREFIX {
-        return Err("Cursor token ciphertext is not a recognized v10 envelope".into());
+        return Err("Grok Build token ciphertext is not a recognized v10 envelope".into());
     }
 
     let key = master_key()?;
     let iv = &blob[3..15];
     let ciphertext_and_tag = &blob[15..];
-    let cipher = Aes256Gcm::new_from_slice(key)
-        .map_err(|e| format!("Cursor AES key invalid: {e}"))?;
+    let cipher =
+        Aes256Gcm::new_from_slice(key).map_err(|e| format!("Grok Build AES key invalid: {e}"))?;
     let nonce = Nonce::from_slice(iv);
     let plain = cipher
         .decrypt(nonce, ciphertext_and_tag)
         .map_err(|_| {
-            "Could not decrypt Cursor login token (safeStorage). Sign out/in in Cursor, then refresh."
+            "Could not decrypt Grok Build login token (safeStorage). Sign out/in in Grok Build, then refresh."
                 .to_string()
         })?;
-    String::from_utf8(plain).map_err(|e| format!("Decrypted Cursor token was not UTF-8: {e}"))
+    String::from_utf8(plain).map_err(|e| format!("Decrypted Grok Build token was not UTF-8: {e}"))
 }
 
 #[cfg(windows)]
@@ -78,21 +78,21 @@ fn master_key() -> Result<&'static [u8], String> {
 #[cfg(windows)]
 fn load_master_key() -> Result<Vec<u8>, String> {
     let path = local_state_path().ok_or_else(|| {
-        "Could not locate Cursor Local State (needed to decrypt login tokens)".to_string()
+        "Could not locate Grok Build Local State (needed to decrypt login tokens)".to_string()
     })?;
     let raw = std::fs::read_to_string(&path)
-        .map_err(|e| format!("Failed to read Cursor Local State: {e}"))?;
-    let value: serde_json::Value =
-        serde_json::from_str(&raw).map_err(|e| format!("Invalid Cursor Local State JSON: {e}"))?;
+        .map_err(|e| format!("Failed to read Grok Build Local State: {e}"))?;
+    let value: serde_json::Value = serde_json::from_str(&raw)
+        .map_err(|e| format!("Invalid Grok Build Local State JSON: {e}"))?;
     let b64 = value
         .pointer("/os_crypt/encrypted_key")
         .and_then(|v| v.as_str())
-        .ok_or_else(|| "Cursor Local State is missing os_crypt.encrypted_key".to_string())?;
+        .ok_or_else(|| "Grok Build Local State is missing os_crypt.encrypted_key".to_string())?;
     let wrapped = base64::engine::general_purpose::STANDARD
         .decode(b64)
-        .map_err(|e| format!("Cursor encrypted_key base64 decode failed: {e}"))?;
+        .map_err(|e| format!("Grok Build encrypted_key base64 decode failed: {e}"))?;
     if wrapped.len() <= DPAPI_PREFIX.len() || &wrapped[..DPAPI_PREFIX.len()] != DPAPI_PREFIX {
-        return Err("Cursor encrypted_key is not DPAPI-wrapped".into());
+        return Err("Grok Build encrypted_key is not DPAPI-wrapped".into());
     }
     crate::credential_store::dpapi::decrypt(&wrapped[DPAPI_PREFIX.len()..])
 }

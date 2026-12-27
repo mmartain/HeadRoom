@@ -1,6 +1,6 @@
 # HeadRoom
 
-Windows 11 system-tray app that shows **remaining AI coding usage** for Cursor, ChatGPT Codex, Claude, Gemini, Devin, and MiniMax — with an optional always-on-top overlay.
+Windows 11 system-tray app that shows **remaining AI coding usage** for Grok Build, ChatGPT Codex, Claude, Gemini, Devin, and MiniMax — with an optional always-on-top overlay.
 
 Built with [Tauri 2](https://tauri.app/) + React.
 
@@ -13,7 +13,7 @@ Built with [Tauri 2](https://tauri.app/) + React.
 
 - System tray icon with flyout panel
 - Optional floating overlay (enabled providers only), kept within a display's usable area even after dragging or display changes
-- Auto-detect Cursor login (`%APPDATA%\Cursor\...\state.vscdb`)
+- Auto-detect Grok Build login from the local session store
 - Auto-detect Codex login (`%USERPROFILE%\.codex\auth.json`)
 - Auto-detect Devin desktop login (`%APPDATA%\Devin\...\state.vscdb`) or CLI `credentials.toml`
 - Optional Claude Code login (`%USERPROFILE%\.claude\.credentials.json`) — off by default
@@ -21,7 +21,7 @@ Built with [Tauri 2](https://tauri.app/) + React.
 - Optional Devin session / team service key overrides in Settings
 - Optional MiniMax Token Plan usage via API key (`platform.minimax.io` → console → plan) — off by default
 - Threshold toasts at 80% / 95% used
-- Notify when usage windows reset (Claude 5-hour, Devin daily, Cursor monthly, …) — including resets that happened while HeadRoom was closed
+- Notify when usage windows reset (Claude 5-hour, Devin daily, Grok Build monthly, …) — including resets that happened while HeadRoom was closed
 - Modular **provider plugin** design (registry-only registration)
 - Single-instance portable EXE
 

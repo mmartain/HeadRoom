@@ -8,7 +8,7 @@ Please open a **private** GitHub security advisory on this repository, or email 
 
 - Settings and optional pasted secrets live only under `%APPDATA%\headroom\` on your machine.
 - HeadRoom never syncs credentials to a HeadRoom cloud service.
-- Provider session tokens are read from local app data (Cursor, Devin, Codex, Claude, Gemini) when present.
+- Provider session tokens are read from local app data (Grok Build, Devin, Codex, Claude, Gemini) when present.
 
 ## Scope notes
 
